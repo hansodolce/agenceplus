@@ -4,6 +4,10 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { RegisterPage } from '@/features/auth/RegisterPage';
+import { LandingPage } from '@/features/landing/LandingPage';
+import { FeaturesPage } from '@/features/landing/FeaturesPage';
+import { AboutPage } from '@/features/landing/AboutPage';
+import { ContactPage } from '@/features/landing/ContactPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { BuildingsPage } from '@/features/buildings/BuildingsPage';
 import { BuildingDetailPage } from '@/features/buildings/BuildingDetailPage';
@@ -40,17 +44,21 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
 function PublicRoute({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  if (isAuthenticated) return <Navigate to="/" replace />;
+  if (isAuthenticated) return <Navigate to="/app/dashboard" replace />;
   return <>{children}</>;
 }
 
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/features" element={<FeaturesPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/contact" element={<ContactPage />} />
       <Route path="/login" element={<PublicRoute><AuthLayout><LoginPage /></AuthLayout></PublicRoute>} />
       <Route path="/register" element={<PublicRoute><AuthLayout><RegisterPage /></AuthLayout></PublicRoute>} />
-      <Route path="/" element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
-        <Route index element={<Navigate to="/dashboard" replace />} />
+      <Route path="/app" element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
+        <Route index element={<Navigate to="/app/dashboard" replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
         <Route path="buildings" element={<BuildingsPage />} />
         <Route path="buildings/:id" element={<BuildingDetailPage />} />
@@ -79,7 +87,7 @@ export default function App() {
         <Route path="agencies" element={<AgenciesPage />} />
         <Route path="agencies/:id" element={<AgencyDetailPage />} />
       </Route>
-      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

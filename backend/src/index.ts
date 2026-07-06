@@ -30,6 +30,7 @@ import { activityRouter } from './routes/activity';
 import { searchRouter } from './routes/search';
 import { depositsRouter } from './routes/deposits';
 import { settingsRouter } from './routes/settings';
+import { contactRouter } from './routes/contact';
 
 export const prisma = new PrismaClient();
 const app = express();
@@ -82,6 +83,7 @@ app.use('/api/activity', activityRouter);
 app.use('/api/search', searchRouter);
 app.use('/api/deposits', depositsRouter);
 app.use('/api/settings', settingsRouter);
+app.use('/api/contact', contactRouter);
 
 app.get('/api/health', (_, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });

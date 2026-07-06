@@ -49,7 +49,7 @@ export function RegisterPage() {
     onSuccess: (response) => {
       setAuth(response.data.data);
       toast.success('Compte créé avec succès');
-      navigate('/dashboard', { replace: true });
+      navigate('/app/dashboard', { replace: true });
     },
     onError: () => {
       toast.error("Erreur lors de l'inscription");

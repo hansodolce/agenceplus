@@ -73,7 +73,7 @@ export function Header() {
       <div className="flex items-center justify-between h-full px-4 gap-4">
         {/* Left: Hamburger + Search */}
         <div className="flex items-center gap-3 flex-1 min-w-0">
-          <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
+          <Link to="/app/dashboard" className="flex items-center gap-2 shrink-0">
             <img
               src="/pwa-icon.svg"
               alt="Logo AgencePlus"
@@ -212,7 +212,7 @@ export function Header() {
 
                 <DropdownMenu.Item asChild>
                   <Link
-                    to="/settings"
+                    to="/app/settings"
                     className="flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm outline-none cursor-pointer hover:bg-accent hover:text-accent-foreground data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
                   >
                     <User className="h-4 w-4" />
@@ -221,7 +221,7 @@ export function Header() {
                 </DropdownMenu.Item>
                 <DropdownMenu.Item asChild>
                   <Link
-                    to="/settings"
+                    to="/app/settings"
                     className="flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm outline-none cursor-pointer hover:bg-accent hover:text-accent-foreground data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
                   >
                     <Settings className="h-4 w-4" />

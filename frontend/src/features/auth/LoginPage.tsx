@@ -36,7 +36,7 @@ export function LoginPage() {
     onSuccess: (response) => {
       setAuth(response.data.data);
       toast.success('Connexion réussie');
-      navigate('/dashboard', { replace: true });
+      navigate('/app/dashboard', { replace: true });
     },
     onError: () => {
       toast.error('Email ou mot de passe incorrect');

@@ -65,10 +65,10 @@ export function Sidebar({ onClose }: SidebarProps) {
   const navItems = getNavigationByRole(role);
 
   const bottomItems = navItems.filter(
-    (item) => item.href === '/notifications' || item.href === '/settings' || item.href === '/activity' || item.href === '/agencies'
+    (item) => item.href === '/app/notifications' || item.href === '/app/settings' || item.href === '/app/activity' || item.href === '/app/agencies'
   );
   const mainItems = navItems.filter(
-    (item) => item.href !== '/notifications' && item.href !== '/settings' && item.href !== '/activity' && item.href !== '/agencies'
+    (item) => item.href !== '/app/notifications' && item.href !== '/app/settings' && item.href !== '/app/activity' && item.href !== '/app/agencies'
   );
 
   const unreadCount = useNotificationStore((state) => state.unreadCount);
@@ -107,9 +107,9 @@ export function Sidebar({ onClose }: SidebarProps) {
   });
 
   const badgeCounts: Record<string, number> = {
-    '/rents': overdueRents ?? 0,
-    '/settlements': pendingSettlements ?? 0,
-    '/maintenance': maintenanceCount ?? 0,
+    '/app/rents': overdueRents ?? 0,
+    '/app/settlements': pendingSettlements ?? 0,
+    '/app/maintenance': maintenanceCount ?? 0,
   };
 
   return (
@@ -128,7 +128,7 @@ export function Sidebar({ onClose }: SidebarProps) {
         )}
       >
         <div className="flex items-center justify-between h-14 px-4 border-b border-sidebar-border shrink-0">
-          <NavLink to="/dashboard" className="flex items-center gap-2.5">
+          <NavLink to="/app/dashboard" className="flex items-center gap-2.5">
             <div className="bg-sidebar-primary rounded-lg p-1.5">
               <img
                 src="/pwa-icon.svg"
@@ -198,7 +198,7 @@ export function Sidebar({ onClose }: SidebarProps) {
               >
                 {Icon && <Icon className="h-4 w-4 shrink-0" />}
                 <span className="flex-1">{item.label}</span>
-                {item.href === '/notifications' && unreadCount > 0 && (
+                {item.href === '/app/notifications' && unreadCount > 0 && (
                   <span className="flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
                     {unreadCount > 99 ? '99+' : unreadCount}
                   </span>
@@ -208,7 +208,7 @@ export function Sidebar({ onClose }: SidebarProps) {
           })}
           {can('view:settings') && !bottomItems.find(i => i.href === '/settings') && (
             <NavLink
-              to="/settings"
+              to="/app/settings"
               onClick={onClose}
               className={({ isActive }) =>
                 cn(
