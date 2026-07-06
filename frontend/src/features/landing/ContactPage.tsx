@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Building2, Mail, MapPin, Phone, Send, CheckCircle } from 'lucide-react';
+import { Mail, MapPin, Phone, Send, CheckCircle } from 'lucide-react';
 import { useState } from 'react';
 import api from '@/services/api';
 
@@ -28,8 +28,8 @@ export function ContactPage() {
     <div className="min-h-screen bg-white">
       <header className="border-b border-gray-100 sticky top-0 bg-white/90 backdrop-blur z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 font-bold text-xl">
-            <Building2 className="h-6 w-6 text-primary" />
+          <Link to="/" className="flex items-center gap-2.5 font-bold text-xl">
+            <img src="/pwa-icon.svg" alt="AgencePlus" className="h-8 w-8 rounded-lg" />
             AgencePlus
           </Link>
           <nav className="flex items-center gap-6">
@@ -97,7 +97,7 @@ export function ContactPage() {
               </div>
               <div>
                 <h4 className="font-semibold text-gray-900">Téléphone</h4>
-                <p className="text-gray-600 text-sm">+221 33 000 00 00</p>
+                <p className="text-gray-600 text-sm">+225 0758423500</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
@@ -106,7 +106,7 @@ export function ContactPage() {
               </div>
               <div>
                 <h4 className="font-semibold text-gray-900">Adresse</h4>
-                <p className="text-gray-600 text-sm">Dakar, Sénégal</p>
+                <p className="text-gray-600 text-sm">Abidjan, Côte d'Ivoire</p>
               </div>
             </div>
           </div>

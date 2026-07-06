@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Building2, FileText, Shield, BarChart3, Users, Zap, CheckCircle, ArrowRight, Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { Building2, FileText, Shield, BarChart3, Users, Zap, CheckCircle, ArrowRight, Menu, X } from 'lucide-react';
 
 const features = [
   { icon: Building2, title: 'Gestion des biens', desc: 'Gérez vos propriétés, immeubles et unités en un seul endroit.' },
@@ -26,8 +26,8 @@ export function LandingPage() {
       <header className="border-b border-gray-100 sticky top-0 bg-white/90 backdrop-blur z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <Link to="/" className="flex items-center gap-2 font-bold text-xl">
-              <Building2 className="h-6 w-6 text-primary" />
+            <Link to="/" className="flex items-center gap-2.5 font-bold text-xl">
+              <img src="/pwa-icon.svg" alt="AgencePlus" className="h-8 w-8 rounded-lg" />
               AgencePlus
             </Link>
 
@@ -136,8 +136,8 @@ export function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-8">
             <div className="col-span-2 md:col-span-1">
-              <div className="flex items-center gap-2 font-bold text-xl text-white mb-4">
-                <Building2 className="h-6 w-6 text-primary" />
+              <div className="flex items-center gap-2.5 font-bold text-xl text-white mb-4">
+                <img src="/pwa-icon.svg" alt="AgencePlus" className="h-8 w-8 rounded-lg" />
                 AgencePlus
               </div>
               <p className="text-sm">ERP immobilier nouvelle génération.</p>

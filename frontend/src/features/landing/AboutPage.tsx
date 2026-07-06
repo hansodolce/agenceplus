@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Building2, Target, Eye, Heart } from 'lucide-react';
+import { Target, Eye, Heart } from 'lucide-react';
 
 export function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
       <header className="border-b border-gray-100 sticky top-0 bg-white/90 backdrop-blur z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 font-bold text-xl">
-            <Building2 className="h-6 w-6 text-primary" />
+          <Link to="/" className="flex items-center gap-2.5 font-bold text-xl">
+            <img src="/pwa-icon.svg" alt="AgencePlus" className="h-8 w-8 rounded-lg" />
             AgencePlus
           </Link>
           <nav className="flex items-center gap-6">
